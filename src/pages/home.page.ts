@@ -1,8 +1,10 @@
-import { BasePage, createService, FeatureSwitchRecord, IdentityService } from '@trident/e2e-common';
+import { BasePage, createService, FeatureSwitchRecord, IdentityService,Logger } from '@trident/e2e-common';
 
 import { HeaderComponent } from '../components/header/header.component';
 import { RecommendationComponent } from '../components/home/recommendation.component';
 import { SettingsPanel } from '../components/home/settings-panel.component';
+
+const logger = new Logger('Home-view.tests');
 
 export class HomePage extends BasePage {
     readonly recommendation = new RecommendationComponent(this.page);
@@ -16,7 +18,18 @@ export class HomePage extends BasePage {
     readonly inputField = this.page.getByTestId('keyword-search-filter');
     readonly workspaceCreatePanel = this.page.getByTestId('workspace-create-panel');
     readonly workspaceCreateApply = this.workspaceCreatePanel.getByTestId('workspace-create-apply-btn');
+
     readonly createGeneralTaskFlow = this.locator('[aria-label="General"]').locator('visible=true');
+    readonly createBasicdataanalyticsTaskFlow = this.locator('[aria-label="Basic data analytics"]').locator('visible=true');
+    readonly createDataanalyticsusingaSQLanalyticsendpointTaskFlow = this.locator('[aria-label="Data analytics using a SQL analytics endpoint"]').locator('visible=true');
+    readonly createMedallionTaskFlow = this.locator('[aria-label="Medallion"]').locator('visible=true');
+    readonly createEventanalyticsTaskFlow = this.locator('[aria-label="Event analytics"]').locator('visible=true');
+    readonly createLambdaTaskFlow = this.locator('[aria-label="Lambda"]').locator('visible=true');
+    readonly createSensitivedatainsightsTaskFlow = this.locator('[aria-label="Sensitive data insights"]').locator('visible=true');
+    readonly createBasicmachinelearningmodelsTaskFlow = this.locator('[aria-label="Basic machine learning models"]').locator('visible=true');
+    readonly createEventmedallionTaskFlow = this.locator('[aria-label="Event medallion"]').locator('visible=true'); 
+    readonly createTranslyticalTaskFlow = this.locator('[aria-label="Translytical"]').locator('visible=true');
+
     readonly selectTaskflow = this.locator('[data-testlabel="Select"]');
     readonly fromExternalOrgs = this.page.getByTestId('list-section-pill-container-GuestContentListTitle');
     readonly testItemEditorPage = this.frameLocator('iframe[data-testid="iframe-page-Org.E2ETestWorkloadCst"]').first();
@@ -133,4 +146,24 @@ export class HomePage extends BasePage {
     public onConsole(func: (event: any) => void) {
         return this.page.on('console', func);
     }
+    async CreateTaskflow(TaskflowName: string) {
+        const TaskflowMap: Record<string, any> = {
+            'General': this.createGeneralTaskFlow,
+            'Basic data analytics': this.createBasicdataanalyticsTaskFlow,
+            'Data analytics using a SQL analytics endpoint': this.createDataanalyticsusingaSQLanalyticsendpointTaskFlow,
+            'Medallion': this.createMedallionTaskFlow,
+            'Event analytics': this.createEventanalyticsTaskFlow,
+            'Lambda': this.createLambdaTaskFlow,
+            'Sensitive data insights': this.createSensitivedatainsightsTaskFlow,
+            'Basic machine learning models': this.createBasicmachinelearningmodelsTaskFlow,
+            'Event medallion': this.createEventmedallionTaskFlow,
+            'Translytical': this.createTranslyticalTaskFlow,
+        };
+        const target = TaskflowMap[TaskflowName];
+        if (!target) {
+            logger.info(`Unknown Taskflow name: "${TaskflowName}". Please check the spelling.`);
+        }
+        await target.waitFor({ state: 'visible', timeout: 30000 });
+        await target.click();
+}
 }

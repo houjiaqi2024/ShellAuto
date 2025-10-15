@@ -16,9 +16,9 @@ const legacyTridentTestCredential: CustomCredentialProvider = {
   getUserCredentials: async () => {
       const credentials: UserCredential[] = [
           {
-              username: 'Testuser1@daily05212025.onmicrosoft.com',
+              username: 'AdminUser01@dxtprimary07112025.onmicrosoft.com',
               certificate: {
-                  pfx: fs.readFileSync('./certificate/bami-tenant-users-Testuser1-daily05212025-20250711.pfx')
+                  pfx: fs.readFileSync('D:/E2E_Test/ShellAuto/certificate/bami-tenant-adminuser-adminuser01-dxtprimary07112025-20251011.pfx')
               }
           }
       ];
@@ -35,7 +35,7 @@ const legacyTridentTestCredential: CustomCredentialProvider = {
 export default defineConfig({
     testDir: path.join(__dirname, './src/tests'), // 测试目录
     use: {
-        environment: 'https://daily.powerbi.com', 
+        environment: 'https://dxt.powerbi.com', 
         credential: [
           legacyTridentTestCredential,
         ],
