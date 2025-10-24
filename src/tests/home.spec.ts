@@ -16,7 +16,8 @@ test.describe('P0', () => {
   test('Create a workspace containing Taskflow on the homepage', async ({ homepage, page }) => {
     owner('v-ddang');
     await homepage.CreateTaskflow('Basic data analytics');
-    await homepage.selectTaskflow.click();
-    await page.waitForTimeout(2500);
+    await homepage.createworkspacepanel(undefined, 'Test');
+    await page.waitForTimeout(30000);
   });
+  
 });

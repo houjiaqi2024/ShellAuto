@@ -1,12 +1,12 @@
 import { BasePage, createService, FeatureSwitchRecord, IdentityService,Logger } from '@trident/e2e-common';
-
+import { PageCommon } from './page.common';
 import { HeaderComponent } from '../components/header/header.component';
 import { RecommendationComponent } from '../components/home/recommendation.component';
 import { SettingsPanel } from '../components/home/settings-panel.component';
 
 const logger = new Logger('Home-view.tests');
 
-export class HomePage extends BasePage {
+export class HomePage extends PageCommon {
     readonly recommendation = new RecommendationComponent(this.page);
     readonly settingsPanel = new SettingsPanel(this.page);
     readonly header = new HeaderComponent(this.page);
@@ -16,8 +16,7 @@ export class HomePage extends BasePage {
     readonly quickAccessShared = this.page.getByTestId('quick-access-shared');
     readonly settingsButton = this.page.getByTestId('settings-button');
     readonly inputField = this.page.getByTestId('keyword-search-filter');
-    readonly workspaceCreatePanel = this.page.getByTestId('workspace-create-panel');
-    readonly workspaceCreateApply = this.workspaceCreatePanel.getByTestId('workspace-create-apply-btn');
+
 
     readonly createGeneralTaskFlow = this.locator('[aria-label="General"]').locator('visible=true');
     readonly createBasicdataanalyticsTaskFlow = this.locator('[aria-label="Basic data analytics"]').locator('visible=true');
@@ -74,10 +73,7 @@ export class HomePage extends BasePage {
         await searchBox.fill(sampleText);
     }
 
-    async inputToWrokSpaceName (name: string){
-        const nameBox = this.workspaceCreatePanel.getByTestId('workspace-create-name-input');
-        await nameBox.fill(name);
-    }
+
 
     async openSettingsaPanel(): Promise<void> {
         await this.settingsButton.click();
@@ -165,5 +161,6 @@ export class HomePage extends BasePage {
         }
         await target.waitFor({ state: 'visible', timeout: 30000 });
         await target.click();
+        await this.selectTaskflow.click();
 }
 }

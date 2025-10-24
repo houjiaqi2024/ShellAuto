@@ -30,7 +30,7 @@ const legacyTridentTestCredential: CustomCredentialProvider = {
 
 
 /**
- * Playwright 配置
+ * Playwright config
  */
 export default defineConfig({
     testDir: path.join(__dirname, './src/tests'), // 测试目录
@@ -40,6 +40,8 @@ export default defineConfig({
           legacyTridentTestCredential,
         ],
         ...devices['Desktop Chrome'],
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure'
     },
     projects: [
         {
